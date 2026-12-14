@@ -3,7 +3,7 @@
 A library-free, interactive node-based flowchart and workflow studio built with **React, TypeScript, Tailwind CSS, native SVG, and a Node.js + Express TypeScript backend**. Designed to demonstrate custom coordinate geometry, horizontal and vertical cubic Bézier edge routing, mobile multi-touch gestures, real-time graph linting, conditional execution simulation, full-stack persistence, and deterministic unit + E2E testing without relying on third-party diagramming libraries.
 
 <!-- Replace with your deployed Vercel URL -->
-**[Live Demo](https://your-flow-editor.vercel.app)**
+**[Live Demo](https://flow-editor-ten.vercel.app/)**
 
 ![Flow Editor Demo](./docs/demo.gif)
 
@@ -11,7 +11,7 @@ A library-free, interactive node-based flowchart and workflow studio built with 
 
 ## Features
 
-- **Embeddable `<FlowEditor />` SDK Component:** Prop-driven React component supporting controlled (`value` / `onChange`) and uncontrolled state, custom node type schemas, per-node JSON config payloads, `readOnly` mode, feature flags, and an imperative ref handle (`fitView`, `autoLayout`, `exportPng`, `exportSvg`).
+- **Embeddable `<FlowEditor />` SDK (`src/components/FlowEditor.tsx`):** Prop-driven React component supporting controlled (`value` / `onChange`) and uncontrolled state, custom node type schemas, per-node JSON config payloads, `readOnly` mode, feature toggles, and an imperative ref handle (`fitView`, `autoLayout`, `exportPng`, `exportSvg`).
 - **Infinite Pan, Cursor-Centred Zoom & Mobile Pinch-to-Zoom:** Smooth canvas panning, wheel-zooming anchored to the cursor position via a native non-passive `wheel` listener, and two-finger pinch-to-zoom + pan support for touchscreens.
 - **4-Port Horizontal & Vertical Wiring:** Every node supports **Left/Top input ports** and **Right/Bottom output ports**, enabling both left-to-right and top-to-bottom flowcharts with live dashed Bézier preview curves and a `24px` magnetic snap radius.
 - **Mobile-First Touch Support:** Supports both **tap-to-connect** (tap an output port, then tap any input port) and **drag-to-connect** with `r={18}` invisible touch targets and `touch-action: none` so dragging never triggers browser page scrolling.
@@ -31,7 +31,7 @@ A library-free, interactive node-based flowchart and workflow studio built with 
 
 ## Embedding the `<FlowEditor />` SDK
 
-Import `<FlowEditor />` from `src/index.ts` to embed the workflow studio inside any sized container with controlled state, custom node schemas, feature toggles, or an imperative ref handle:
+Import `<FlowEditor />` from `src/index.ts` (or directly from `src/components/FlowEditor.tsx`) to embed the workflow studio inside any sized container with controlled state, custom node schemas, feature toggles, or an imperative ref handle:
 
 ```tsx
 import { useRef, useState } from 'react';
@@ -72,6 +72,7 @@ flow-editor/
 │   └── record-demo.mjs               # Automated Playwright walkthrough recorder for demo.gif
 └── src/                              # React 19 + TypeScript + SVG Frontend
     ├── index.ts                      # Public SDK barrel exports (<FlowEditor/>, types & utils)
+    ├── App.tsx                       # Host application shell wiring persistence & Saved Flows modal
     ├── types/graph.ts                # Serialisable Node, Edge, PortSide, SDK Props & Handle types
     ├── data/
     │   └── templates.ts              # Curated workflow blueprints & deep-clone helpers
@@ -88,7 +89,7 @@ flow-editor/
     ├── hooks/
     │   └── useHistory.ts             # Generic undo/redo stack with silent 60fps drag updates
     ├── components/
-    │   ├── FlowEditor.tsx            # Prop-driven embeddable SDK wrapper & imperative ref handle
+    │   ├── FlowEditor.tsx            # Prop-driven embeddable SDK component & imperative refhandle
     │   ├── Canvas.tsx                # Pure SVG renderer, pinch-to-zoom, marquee select, guides & 4-port wiring
     │   ├── NodeInspectorPanel.tsx    # Side/bottom drawer for node type, accent colour, notes & JSON payload
     │   ├── EdgeInspectorPanel.tsx    # Side/bottom drawer for conditional branch labels & presets
