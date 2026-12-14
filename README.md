@@ -3,7 +3,7 @@
 A library-free, interactive node-based flowchart and workflow studio built with **React, TypeScript, Tailwind CSS, native SVG, and a Node.js + Express TypeScript backend**. Designed to demonstrate custom coordinate geometry, horizontal and vertical cubic Bézier edge routing, mobile multi-touch gestures, real-time graph linting, conditional execution simulation, full-stack persistence, and deterministic unit + E2E testing without relying on third-party diagramming libraries.
 
 <!-- Replace with your deployed Vercel URL -->
-**[Live Demo]([https://flow-editor-ten.vercel.app](https://flow-editor-ten.vercel.app)/)**
+**[Live Demo]([https://flow-editor-ten.vercel.app])**
 
 ![Flow Editor Demo](./docs/demo.gif)
 
